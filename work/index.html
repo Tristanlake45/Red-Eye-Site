@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Creative Portfolio | Red Eye Films by Tristan Lake</title>
   <link rel="stylesheet" href="/assets/css/site.css" />
-  <link rel="stylesheet" href="/assets/css/overhaul.css?v=20260817-floating-gallery-4" />
+  <link rel="stylesheet" href="/assets/css/overhaul.css?v=20261130-video-order" />
   <link rel="icon" type="image/png" href="/assets/img/redEyeCircleLogo.png">
   <link rel="apple-touch-icon" href="/assets/img/redEyeCircleLogo.png">
   <meta name="description" content="Explore graphic design, photography, commercial video production, and campaign work by Tristan Lake at Red Eye Films in Sioux Falls.">
@@ -35,12 +35,12 @@
       <div class="hero-grid">
         <div>
           <div class="kicker"><span class="kicker-dot"></span> Portfolio</div>
-          <h1>Design + Video</h1>
+          <h1>Video + Photo + Design</h1>
           <p>Browse by category</p>
           <nav class="work-category-nav" aria-label="Work categories">
-            <a class="btn btn-ghost" href="#graphics">Design</a>
-            <a class="btn btn-ghost" href="#photo">Photography</a>
             <a class="btn btn-ghost" href="#video">Video</a>
+            <a class="btn btn-ghost" href="#photo">Photography</a>
+            <a class="btn btn-ghost" href="#graphics">Design</a>
           </nav>
         </div>
       </div>
@@ -52,63 +52,38 @@
     <section class="section" id="video">
       <div class="h2">Video</div>
 
+      <section class="featured-block" id="video8" aria-labelledby="video8-title">
+        <div class="tape-feature">
+          <div class="tape-copy">
+            <p class="tape-kicker">Vern Eide Marine / Production Notes</p>
+            <h2 id="video8-title">Unique Approaches for Distinctive Styles</h2>
+            <p>I love recreating the feel of a particular era by working with the equipment and processes that shaped it. For this 2027 Lund Tyee teaser, I shot on a Sony Handycam using Video8 tape and digitized the 8 mm footage with an AV-to-HDMI splitter and a capture card.</p>
+            <p>I built all the graphics in DaVinci Resolve and matched their softness and texture to the degraded tape footage. Working this way gives each piece a look that comes from how it was made.</p>
+          </div>
+
+          <div class="tape-player">
+            <div class="tape-label">
+              <span>Sony Handycam / Video8</span>
+              <span class="tape-color-bars" aria-hidden="true"></span>
+            </div>
+            <div class="tape-screen">
+              <iframe loading="lazy" src="https://www.youtube.com/embed/T2GlM1hynlY?rel=0"
+                title="The 2027 Lund Tyee Is Here, shot on Video8"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+            </div>
+            <a class="tape-watch" href="https://youtu.be/T2GlM1hynlY" target="_blank" rel="noopener">Watch on YouTube</a>
+          </div>
+        </div>
+      </section>
+
       <div class="featured-block">
         <div class="featured-head">
           <div class="featured-title">Rentals Ads</div>
           <div class="featured-note">YouTube</div>
         </div>
 
-        <div class="scroller" style="margin-top:.9rem;">
-          <div class="tile" style="padding:.75rem;">
-            <div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;">
-              <iframe loading="lazy" src="https://www.youtube.com/embed/TsWX3cik8O8?rel=0"
-                title="Rentals Ad"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-                style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
-            </div>
-          </div>
-
-          <div class="tile" style="padding:.75rem;">
-            <div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;">
-              <iframe loading="lazy" src="https://www.youtube.com/embed/JFzchfM8PM0?rel=0"
-                title="Rentals Ad"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-                style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
-            </div>
-          </div>
-
-          <div class="tile" style="padding:.75rem;">
-            <div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;">
-              <iframe loading="lazy" src="https://www.youtube.com/embed/kO7Lf7Sw0Mk?rel=0"
-                title="Rentals Ad"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-                style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
-            </div>
-          </div>
-
-          <div class="tile" style="padding:.75rem;">
-            <div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;">
-              <iframe loading="lazy" src="https://www.youtube.com/embed/z_5mhu1QB00?rel=0"
-                title="Rentals Ad"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-                style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
-            </div>
-          </div>
-
-          <div class="tile" style="padding:.75rem;">
-            <div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;">
-              <iframe loading="lazy" src="https://www.youtube.com/embed/PgeLJ0oa3ak?rel=0"
-                title="Rentals Ad"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-                style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
-            </div>
-          </div>
-        </div>
+        <div class="scroller" data-video-group="rentals" style="margin-top:.9rem;"></div>
       </div>
 
       <div class="featured-block">
@@ -117,37 +92,7 @@
           <div class="featured-note">YouTube</div>
         </div>
 
-        <div class="scroller" style="margin-top:.9rem;">
-          <div class="tile" style="padding:.75rem;">
-            <div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;">
-              <iframe loading="lazy" src="https://www.youtube.com/embed/vvMvvOePGto?rel=0"
-                title="Vern Eide Marine Video"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-                style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
-            </div>
-          </div>
-
-          <div class="tile" style="padding:.75rem;">
-            <div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;">
-              <iframe loading="lazy" src="https://www.youtube.com/embed/r2ZREE-C2S4?rel=0"
-                title="Vern Eide Marine Video"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-                style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
-            </div>
-          </div>
-
-          <div class="tile" style="padding:.75rem;">
-            <div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;">
-              <iframe loading="lazy" src="https://www.youtube.com/embed/1OHVtiJ_7tw?rel=0"
-                title="Vern Eide Marine Video"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-                style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
-            </div>
-          </div>
-        </div>
+        <div class="scroller" data-video-group="marine" style="margin-top:.9rem;"></div>
       </div>
 
       <div class="featured-block">
@@ -156,27 +101,220 @@
           <div class="featured-note">YouTube</div>
         </div>
 
-        <div class="scroller" style="margin-top:.9rem;">
-          <div class="tile" style="padding:.75rem;">
-            <div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;">
-              <iframe loading="lazy" src="https://www.youtube.com/embed/rTKRercgzJA?rel=0"
-                title="Featured video production"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-                style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
-            </div>
-          </div>
+        <div class="scroller" data-video-group="featured" style="margin-top:.9rem;"></div>
+      </div>
+    </section>
 
-          <div class="tile" style="padding:.75rem;">
-            <div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;">
-              <iframe loading="lazy" src="https://www.youtube.com/embed/4Scnlhzq_I4?rel=0"
-                title="Featured video production"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-                style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
-            </div>
+    <!-- =========================
+         PHOTOGRAPHY
+         ========================= -->
+    <section class="section portfolio" id="photo">
+      <div class="h2">Photography</div>
+
+      <div class="gallery" id="photo-gallery">
+        <a class="gallery-item" href="/assets/img/photography/IMG_1399.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_1399-thumb.webp" alt="Waterfowl on a misty lake at sunrise" width="1080" height="720" loading="lazy" decoding="async">
           </div>
-        </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_1408.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_1408-thumb.webp" alt="Morning mist rising from a lake beneath a pale sky" width="720" height="1080" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_1409.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_1409-thumb.webp" alt="Autumn shoreline reflected in a still lake" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_1425.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_1425-thumb.webp" alt="Engraved Lakes Lodge stone framed by autumn foliage" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_1430.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_1430-thumb.webp" alt="Waterfowl swimming near a rocky shoreline" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_1480.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_1480-thumb.webp" alt="A black retriever carrying a pheasant through tall golden grass" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_1483.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_1483-thumb.webp" alt="A bird flying over a golden field" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_1505.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_1505-thumb.webp" alt="Figures scattered across an open prairie" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_1524.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_1524-thumb.webp" alt="Hunters in orange walking through a field" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_1848-2.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_1848-2-thumb.webp" alt="A sleeping newborn swaddled in cream fabric among wooden props" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_1852.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_1852-thumb.webp" alt="Black-and-white portrait of a sleeping newborn wrapped in a blanket" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_1856.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_1856-thumb.webp" alt="A swaddled newborn resting on dark fabric" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_1867.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_1867-thumb.webp" alt="A sleeping newborn beside wooden letters" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_1910-2.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_1910-2-thumb.webp" alt="Black-and-white portrait of a newborn resting on a knit blanket" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_1931.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_1931-thumb.webp" alt="A sleeping newborn cradled in an adult’s hands" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_1932-2.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_1932-2-thumb.webp" alt="Black-and-white portrait of a newborn held upright in a knit wrap" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_5179.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_5179-thumb.webp" alt="White Honda minivan next to a Vern Eide roadside sign" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_5191.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_5191-thumb.webp" alt="White Honda minivan parked outside a building" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_5264.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_5264-thumb.webp" alt="Rider standing with a green motorcycle on a prairie road" width="720" height="1080" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_5290.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_5290-thumb.webp" alt="Close-up of the green motorcycle’s tank and engine" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_5292.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_5292-thumb.webp" alt="Green motorcycle seen from the front with its round headlight" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_6263.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_6263-thumb.webp" alt="A detailer wipes the hood of a dark sports car" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_6295-2.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_6295-2-thumb.webp" alt="A technician sprays the front fender of a car" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_6335.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_6335-thumb.webp" alt="A technician working beside a car in a detailing bay" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_6383.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_6383-thumb.webp" alt="A white Corvette inside a detailing garage" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_6786.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_6786-thumb.webp" alt="White Acura sedan outside a dealership" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_6829.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_6829-thumb.webp" alt="White Acura sedan parked in front of a red brick building" width="720" height="1080" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_6838.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_6838-thumb.webp" alt="Side profile of a white Acura sedan against a red brick facade" width="720" height="1080" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_6912.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_6912-thumb.webp" alt="White Acura sedan parked in an industrial lot" width="720" height="1080" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_6961.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_6961-thumb.webp" alt="White Acura sedan on a sunlit road" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_6970.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_6970-thumb.webp" alt="Rear view of a white Acura sedan on a tree-lined drive" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_7320.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_7320-thumb.webp" alt="Two golfers on a green under a cloudy sky" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_7488.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_7488-thumb.webp" alt="A bright yellow flower field stretching to the horizon" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
+
+        <a class="gallery-item" href="/assets/img/photography/IMG_8244-2.webp">
+          <div class="gallery-pad">
+            <img src="/assets/img/photography/IMG_8244-2-thumb.webp" alt="Silver Corvette parked on grass outside a brick building" width="1080" height="720" loading="lazy" decoding="async">
+          </div>
+        </a>
       </div>
     </section>
 
@@ -184,7 +322,7 @@
          GRAPHICS
          ========================= -->
     <section class="section portfolio" id="graphics">
-      <div class="h2">Graphics</div>
+      <div class="h2">Design</div>
       <p class="graphics-instructions" id="graphics-instructions">Let them drift — hover or press to pause, drag to arrange, click or tap to inspect.</p>
 
       <div class="gallery gallery--floating" id="gallery" aria-label="Interactive graphic design gallery" aria-describedby="graphics-instructions">
@@ -210,7 +348,7 @@
             <img src="/assets/img/PriceMatchMATCHES.png" alt="Price Match automotive campaign design featuring matches" loading="lazy" decoding="async">
           </div>
         </a>
-        
+
         <a class="gallery-item" href="/assets/img/fullSizeVolvoTextured.png">
           <div class="gallery-pad">
             <img src="/assets/img/fullSizeVolvoTextured.png" alt="Textured Volvo automotive advertisement by Red Eye Films" loading="lazy" decoding="async">
@@ -349,124 +487,7 @@
           </div>
         </a>
 
-    
-      </div>
-    </section>
 
-    <!-- =========================
-         PHOTOGRAPHY
-         ========================= -->
-    <section class="section portfolio" id="photo">
-      <div class="h2">Photography</div>
-
-      <div class="gallery" id="photo-gallery">
-        <a class="gallery-item" href="/assets/img/IMG_4832.jpg">
-          <div class="gallery-pad">
-            <img src="/assets/img/IMG_4832.jpg" alt="Photography portfolio image 01 by Tristan Lake" loading="lazy" decoding="async">
-          </div>
-        </a>
-
-        <a class="gallery-item" href="/assets/img/IMG_4834.jpg">
-          <div class="gallery-pad">
-            <img src="/assets/img/IMG_4834.jpg" alt="Photography portfolio image 02 by Tristan Lake" loading="lazy" decoding="async">
-          </div>
-        </a>
-
-        <a class="gallery-item" href="/assets/img/IMG_4838.jpg">
-          <div class="gallery-pad">
-            <img src="/assets/img/IMG_4838.jpg" alt="Photography portfolio image 03 by Tristan Lake" loading="lazy" decoding="async">
-          </div>
-        </a>
-
-        <a class="gallery-item" href="/assets/img/IMG_4845.jpg">
-          <div class="gallery-pad">
-            <img src="/assets/img/IMG_4845.jpg" alt="Photography portfolio image 04 by Tristan Lake" loading="lazy" decoding="async">
-          </div>
-        </a>
-
-        <a class="gallery-item" href="/assets/img/IMG_4856.jpg">
-          <div class="gallery-pad">
-            <img src="/assets/img/IMG_4856.jpg" alt="Photography portfolio image 05 by Tristan Lake" loading="lazy" decoding="async">
-          </div>
-        </a>
-
-        <a class="gallery-item" href="/assets/img/IMG_4869.jpg">
-          <div class="gallery-pad">
-            <img src="/assets/img/IMG_4869.jpg" alt="Photography portfolio image 06 by Tristan Lake" loading="lazy" decoding="async">
-          </div>
-        </a>
-
-        <a class="gallery-item" href="/assets/img/IMG_4873.jpg">
-          <div class="gallery-pad">
-            <img src="/assets/img/IMG_4873.jpg" alt="Photography portfolio image 07 by Tristan Lake" loading="lazy" decoding="async">
-          </div>
-        </a>
-
-        <a class="gallery-item" href="/assets/img/IMG_4913.jpg">
-          <div class="gallery-pad">
-            <img src="/assets/img/IMG_4913.jpg" alt="Photography portfolio image 08 by Tristan Lake" loading="lazy" decoding="async">
-          </div>
-        </a>
-
-        <a class="gallery-item" href="/assets/img/IMG_4914.jpg">
-          <div class="gallery-pad">
-            <img src="/assets/img/IMG_4914.jpg" alt="Photography portfolio image 09 by Tristan Lake" loading="lazy" decoding="async">
-          </div>
-        </a>
-
-        <a class="gallery-item" href="/assets/img/IMG_4927.jpg">
-          <div class="gallery-pad">
-            <img src="/assets/img/IMG_4927.jpg" alt="Photography portfolio image 10 by Tristan Lake" loading="lazy" decoding="async">
-          </div>
-        </a>
-
-        <a class="gallery-item" href="/assets/img/IMG_4933.jpg">
-          <div class="gallery-pad">
-            <img src="/assets/img/IMG_4933.jpg" alt="Photography portfolio image 11 by Tristan Lake" loading="lazy" decoding="async">
-          </div>
-        </a>
-
-        <a class="gallery-item" href="/assets/img/IMG_4934.jpg">
-          <div class="gallery-pad">
-            <img src="/assets/img/IMG_4934.jpg" alt="Photography portfolio image 12 by Tristan Lake" loading="lazy" decoding="async">
-          </div>
-        </a>
-
-        <a class="gallery-item" href="/assets/img/IMG_4961.jpg">
-          <div class="gallery-pad">
-            <img src="/assets/img/IMG_4961.jpg" alt="Photography portfolio image 13 by Tristan Lake" loading="lazy" decoding="async">
-          </div>
-        </a>
-
-        <a class="gallery-item" href="/assets/img/IMG_4967.jpg">
-          <div class="gallery-pad">
-            <img src="/assets/img/IMG_4967.jpg" alt="Photography portfolio image 14 by Tristan Lake" loading="lazy" decoding="async">
-          </div>
-        </a>
-
-        <a class="gallery-item" href="/assets/img/IMG_4970.jpg">
-          <div class="gallery-pad">
-            <img src="/assets/img/IMG_4970.jpg" alt="Photography portfolio image 15 by Tristan Lake" loading="lazy" decoding="async">
-          </div>
-        </a>
-
-        <a class="gallery-item" href="/assets/img/IMG_5007-2.jpg">
-          <div class="gallery-pad">
-            <img src="/assets/img/IMG_5007-2.jpg" alt="Photography portfolio image 16 by Tristan Lake" loading="lazy" decoding="async">
-          </div>
-        </a>
-
-        <a class="gallery-item" href="/assets/img/IMG_5020.jpg">
-          <div class="gallery-pad">
-            <img src="/assets/img/IMG_5020.jpg" alt="Photography portfolio image 17 by Tristan Lake" loading="lazy" decoding="async">
-          </div>
-        </a>
-
-        <a class="gallery-item" href="/assets/img/IMG_5025.jpg">
-          <div class="gallery-pad">
-            <img src="/assets/img/IMG_5025.jpg" alt="Photography portfolio image 18 by Tristan Lake" loading="lazy" decoding="async">
-          </div>
-        </a>
       </div>
     </section>
 
@@ -484,7 +505,7 @@
     </div>
   </div>
 
-  <script src="/assets/js/site.js?v=20260817-floating-gallery-4"></script>
+  <script src="/assets/js/site.js?v=20261130-video-order"></script>
   <script>
     // Lightbox for GRAPHICS + PHOTOGRAPHY
     (function(){

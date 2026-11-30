@@ -120,183 +120,54 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// ===== VIDEO DATA =====
-const VIDEO_GROUPS = [
-{
-  key: "rentals",
-  label: "Rentals Ads",
-  items: [
-    { title: "Rentals Ad #1", youtube: "https://www.youtube.com/watch?v=TsWX3cik8O8" },
-    { title: "Rentals Ad #2", youtube: "https://www.youtube.com/watch?v=JFzchfM8PM0" },
-    { title: "Rentals Ad #3", youtube: "https://www.youtube.com/watch?v=kO7Lf7Sw0Mk" },
-    { title: "Rentals Ad #4", youtube: "https://www.youtube.com/watch?v=z_5mhu1QB00" },
-    { title: "Rentals Ad #5", youtube: "https://www.youtube.com/watch?v=PgeLJ0oa3ak" },
+// Shared video lineups for the homepage and Works page.
+const VIDEO_GROUPS = {
+  rentals: [
+    ["TsWX3cik8O8", "Rentals Ad 1"],
+    ["JFzchfM8PM0", "Rentals Ad 2"],
+    ["kO7Lf7Sw0Mk", "Rentals Ad 3"],
+    ["z_5mhu1QB00", "Rentals Ad 4"],
+    ["PgeLJ0oa3ak", "Rentals Ad 5"],
   ],
-},
-{
-  key: "marine",
-  label: "Vern Eide Marine",
-  items: [
-    { title: "Marine Video #1", youtube: "https://www.youtube.com/watch?v=vvMvvOePGto" },
-    { title: "Marine Video #2", youtube: "https://www.youtube.com/watch?v=r2ZREE-C2S4" },
-    { title: "Marine Video #3", youtube: "https://www.youtube.com/watch?v=1OHVtiJ_7tw" },
+  marine: [
+    ["JBRmc3RyYhc", "Ultimate 2027 Lund Tyee Lineup Comparison"],
+    ["XRFA8Y9n4LI", "Six Resale Tips from Vern Eide Marine"],
+    ["T2GlM1hynlY", "The 2027 Lund Tyee Is Here"],
+    ["rTKRercgzJA", "2027 Caymas DV22 vs. DV20: Full Comparison & Buyer’s Guide"],
+    ["4Scnlhzq_I4", "How to Choose the Right Outboard for Your Pontoon"],
+    ["vvMvvOePGto", "Vern Eide Marine Video 1"],
+    ["r2ZREE-C2S4", "Vern Eide Marine Video 2"],
+    ["1OHVtiJ_7tw", "Vern Eide Marine Video 3"],
   ],
-},
-{
-  key: "featured",
-  label: "Featured Productions",
-  items: [
-    { title: "Featured Production #1", youtube: "https://youtu.be/rTKRercgzJA" },
-    { title: "Featured Production #2", youtube: "https://youtu.be/4Scnlhzq_I4" },
+  featured: [
+    ["Pip2EL5zNgA", "What Changed on the 2027 Lund Pro V? 1875–2175 Walkthrough + Breakdown"],
+    ["TC8aVx9O3NU", "What Changed on the 2027 Lund Tyee? Walkthrough + Breakdown"],
   ],
-},
-];
+};
 
-// Extract YouTube ID from common URL formats
-function getYouTubeId(url) {
-try {
-  const u = new URL(url);
-  if (u.hostname.includes("youtu.be")) return u.pathname.replace("/", "");
-  if (u.searchParams.get("v")) return u.searchParams.get("v");
-  const parts = u.pathname.split("/").filter(Boolean);
-  const shortsIndex = parts.indexOf("shorts");
-  if (shortsIndex >= 0 && parts[shortsIndex + 1]) return parts[shortsIndex + 1];
-} catch {}
-return null;
-}
+function renderVideoGroups() {
+  document.querySelectorAll("[data-video-group]").forEach((scroller) => {
+    const videos = VIDEO_GROUPS[scroller.dataset.videoGroup];
+    if (!videos) return;
 
-function ytThumb(id) {
-return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-}
+    const tiles = videos.map(([id, title]) => {
+      const tile = document.createElement("div");
+      tile.className = "tile video-embed-tile";
 
-function videoTileHTML(v, indexKey) {
-const id = getYouTubeId(v.youtube);
-if (!id) return "";
-return `
-  <a class="video-tile" href="${v.youtube}" data-yt="${id}" data-key="${indexKey}">
-    <div class="video-thumb">
-        <img src="${ytThumb(id)}" alt="${v.title}" loading="lazy" decoding="async">
-      <div class="video-play" aria-hidden="true">▶</div>
-    </div>
-    <div class="video-title">${v.title}</div>
-  </a>
-`;
-}
+      const frame = document.createElement("iframe");
+      frame.loading = "lazy";
+      frame.src = `https://www.youtube.com/embed/${id}?rel=0`;
+      frame.title = title;
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      frame.allowFullscreen = true;
 
-// Home scroller: mix all videos into one row
-function renderHomeVideoScroller() {
-const scroller = document.getElementById("video-scroller");
-if (!scroller) return;
+      tile.appendChild(frame);
+      return tile;
+    });
 
-const all = VIDEO_GROUPS.flatMap(g => g.items.map(v => ({...v, group: g.key})));
-scroller.innerHTML = all.map((v, i) => videoTileHTML(v, `${v.group}-${i}`)).join("");
-}
-
-// Work video tab: grouped sections
-function renderWorkVideoSections() {
-const root = document.getElementById("video-sections");
-if (!root) return;
-
-root.innerHTML = VIDEO_GROUPS.map((g) => {
-  const tiles = g.items.map((v, i) => videoTileHTML(v, `${g.key}-${i}`)).join("");
-  return `
-    <div class="video-group">
-      <div class="video-group__head">
-        <div class="video-group__title">${g.label}</div>
-      </div>
-      <div class="video-grid">
-        ${tiles}
-      </div>
-    </div>
-  `;
-}).join("");
-}
-
-// Lightbox for YouTube embeds
-function initVideoLightbox() {
-const links = document.querySelectorAll("a.video-tile[data-yt]");
-if (!links.length) return;
-
-let lb = document.getElementById("video-lightbox");
-if (!lb) {
-  lb = document.createElement("div");
-  lb.id = "video-lightbox";
-  lb.className = "video-lightbox";
-  lb.innerHTML = `
-    <div class="video-lightbox__card" role="dialog" aria-modal="true" aria-label="Video player">
-      <div class="video-lightbox__top">
-        <button class="video-lightbox__close" type="button">Close</button>
-      </div>
-      <div class="video-lightbox__frame">
-        <iframe title="YouTube video" allowfullscreen allow="autoplay; encrypted-media"></iframe>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(lb);
-}
-
-const iframe = lb.querySelector("iframe");
-const closeBtn = lb.querySelector(".video-lightbox__close");
-
-function open(id) {
-  lb.classList.add("open");
-  document.body.style.overflow = "hidden";
-  iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
-  closeBtn.focus();
-}
-
-function close() {
-  lb.classList.remove("open");
-  document.body.style.overflow = "";
-  iframe.src = "";
-}
-
-links.forEach(a => {
-  a.addEventListener("click", (e) => {
-    e.preventDefault();
-    open(a.dataset.yt);
+    scroller.replaceChildren(...tiles);
   });
-});
-
-closeBtn.addEventListener("click", close);
-lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
-window.addEventListener("keydown", (e) => {
-  if (!lb.classList.contains("open")) return;
-  if (e.key === "Escape") close();
-});
 }
-
-// Tabs on Work page
-function initWorkTabs() {
-const tabs = document.querySelectorAll(".work-tab");
-const panels = document.querySelectorAll(".work-panel");
-if (!tabs.length || !panels.length) return;
-
-function setActive(name) {
-  tabs.forEach(t => {
-    const on = t.dataset.tab === name;
-    t.classList.toggle("active", on);
-    t.setAttribute("aria-selected", on ? "true" : "false");
-  });
-  panels.forEach(p => p.classList.toggle("active", p.dataset.panel === name));
-}
-
-tabs.forEach(t => t.addEventListener("click", () => setActive(t.dataset.tab)));
-
-// default to video
-setActive("video");
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-renderHomeVideoScroller();
-renderWorkVideoSections();
-
-// lightbox must run after tiles exist
-initVideoLightbox();
-
-// tabs only on work page
-initWorkTabs();
-});
 
 /* ===== RED EYE 2.0 INTERACTION LAYER ===== */
 (function () {
@@ -308,9 +179,12 @@ function buildPixelWipe() {
   wipe.className = "pixel-wipe is-entering";
   wipe.setAttribute("aria-hidden", "true");
   wipe.innerHTML = Array.from({ length: 12 }, (_, i) => `<span style="--i:${i}"></span>`).join("") +
-    `<div class="pixel-wipe-mark"><div class="pixel-wipe-logo"><img src="/assets/img/redEyeCircleLogo.png" alt=""></div></div>`;
+    `<div class="pixel-wipe-mark"><img class="pixel-wipe-logo" src="/assets/img/redEyeCircleLogo.png" width="2550" height="2550" alt=""></div>`;
   document.body.appendChild(wipe);
   window.setTimeout(() => wipe.classList.remove("is-entering"), 620);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) wipe.classList.remove("is-leaving", "is-entering");
+  });
 }
 
 function initPageLinks() {
@@ -322,6 +196,7 @@ function initPageLinks() {
     event.preventDefault();
     const wipe = document.querySelector(".pixel-wipe");
     if (!wipe) { window.location.href = url.href; return; }
+    if (wipe.classList.contains("is-leaving")) return;
     wipe.className = "pixel-wipe is-leaving";
     window.setTimeout(() => { window.location.href = url.href; }, 720);
   });
@@ -641,6 +516,7 @@ function initGalleryTilt() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  renderVideoGroups();
   buildPixelWipe();
   initPageLinks();
   initReveals();
