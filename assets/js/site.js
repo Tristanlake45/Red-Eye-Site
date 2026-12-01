@@ -123,16 +123,16 @@ document.addEventListener("DOMContentLoaded", () => {
 // Shared video lineups for the homepage and Works page.
 const VIDEO_GROUPS = {
   rentals: [
-    ["TsWX3cik8O8", "Rentals Ad 1"],
-    ["JFzchfM8PM0", "Rentals Ad 2"],
-    ["kO7Lf7Sw0Mk", "Rentals Ad 3"],
-    ["z_5mhu1QB00", "Rentals Ad 4"],
-    ["PgeLJ0oa3ak", "Rentals Ad 5"],
+    ["JFzchfM8PM0", "Rentals Rally 2001"],
+    ["PgeLJ0oa3ak", "Transit Takeover"],
+    ["kO7Lf7Sw0Mk", "Intermediate SUV Rental Ad"],
+    ["z_5mhu1QB00", "Sopranos Intro Remake"],
+    ["TsWX3cik8O8", "EAS Alert"],
   ],
   marine: [
-    ["JBRmc3RyYhc", "Ultimate 2027 Lund Tyee Lineup Comparison"],
+    ["JBRmc3RyYhc", "Ultimate 2027 Lund Tyee Lineup Comparison", "/assets/video/2027-lund-tyee-lineup.mp4"],
     ["XRFA8Y9n4LI", "Six Resale Tips from Vern Eide Marine"],
-    ["T2GlM1hynlY", "The 2027 Lund Tyee Is Here"],
+    ["T2GlM1hynlY", "The 2027 Lund Tyee Is Here", "/assets/video/2027-tyee-video8.mp4"],
     ["rTKRercgzJA", "2027 Caymas DV22 vs. DV20: Full Comparison & Buyer’s Guide"],
     ["4Scnlhzq_I4", "How to Choose the Right Outboard for Your Pontoon"],
     ["vvMvvOePGto", "Vern Eide Marine Video 1"],
@@ -140,29 +140,115 @@ const VIDEO_GROUPS = {
     ["1OHVtiJ_7tw", "Vern Eide Marine Video 3"],
   ],
   featured: [
-    ["Pip2EL5zNgA", "What Changed on the 2027 Lund Pro V? 1875–2175 Walkthrough + Breakdown"],
+    ["Pip2EL5zNgA", "What Changed on the 2027 Lund Pro V? 1875–2175 Walkthrough + Breakdown", "/assets/video/2027-lund-pro-v-walkthrough.mp4"],
     ["TC8aVx9O3NU", "What Changed on the 2027 Lund Tyee? Walkthrough + Breakdown"],
   ],
 };
 
 function renderVideoGroups() {
+  let activeSet;
+  const visibleScreens = new WeakSet();
+  const visibility = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, intersectionRatio }) => {
+      if (intersectionRatio >= 0.51) {
+        visibleScreens.add(target);
+        target.classList.add("has-signal");
+      } else {
+        visibleScreens.delete(target);
+        target.classList.remove("has-signal");
+        if (activeSet?.screen === target) activeSet.stop();
+      }
+    });
+  }, { threshold: 0.51 });
+
   document.querySelectorAll("[data-video-group]").forEach((scroller) => {
-    const videos = VIDEO_GROUPS[scroller.dataset.videoGroup];
+    const group = scroller.dataset.videoGroup;
+    const videos = VIDEO_GROUPS[group];
     if (!videos) return;
+    const thumbnail = group === "featured" ? "maxresdefault.jpg" : "hqdefault.jpg";
 
-    const tiles = videos.map(([id, title]) => {
-      const tile = document.createElement("div");
-      tile.className = "tile video-embed-tile";
+    const tiles = videos.map(([id, title, source]) => {
+      const set = document.createElement("article");
+      set.className = "crt-set";
+      set.innerHTML = `
+        <div class="crt-screen">
+          <div class="crt-static" aria-hidden="true">
+            <img src="https://i.ytimg.com/vi/${id}/${thumbnail}" alt="" loading="lazy" decoding="async" draggable="false">
+          </div>
+        </div>
+        <div class="crt-panel">
+          <h3 class="crt-title"></h3>
+          <button class="crt-toggle" type="button">Play</button>
+        </div>`;
 
-      const frame = document.createElement("iframe");
-      frame.loading = "lazy";
-      frame.src = `https://www.youtube.com/embed/${id}?rel=0`;
-      frame.title = title;
-      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-      frame.allowFullscreen = true;
+      const screen = set.querySelector(".crt-screen");
+      const staticScreen = set.querySelector(".crt-static");
+      const button = set.querySelector(".crt-toggle");
+      const television = { screen, stop };
+      let player;
+      let hoverTimer;
+      let hoverPreview = false;
+      set.querySelector(".crt-title").textContent = title;
+      button.setAttribute("aria-label", `Play ${title}`);
+      visibility.observe(screen);
 
-      tile.appendChild(frame);
-      return tile;
+      function start(preview) {
+        if (player || (preview && !visibleScreens.has(screen))) return;
+        if (!preview && !visibleScreens.has(screen)) {
+          screen.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+        }
+        activeSet?.stop();
+        hoverPreview = preview;
+        if (source) {
+          player = document.createElement("video");
+          player.autoplay = true;
+          player.muted = true;
+          player.playsInline = true;
+          player.controls = true;
+          player.setAttribute("aria-label", title);
+          player.src = source;
+        } else {
+          player = document.createElement("iframe");
+          player.src = `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0`;
+          player.title = title;
+          player.allow = "autoplay; encrypted-media; picture-in-picture";
+          player.allowFullscreen = true;
+        }
+        staticScreen.hidden = true;
+        screen.appendChild(player);
+        button.textContent = "Stop";
+        button.setAttribute("aria-label", `Stop ${title}`);
+        set.classList.add("is-playing");
+        activeSet = television;
+      }
+
+      function stop() {
+        if (source) player.pause();
+        player.remove();
+        player = undefined;
+        staticScreen.hidden = false;
+        button.textContent = "Play";
+        button.setAttribute("aria-label", `Play ${title}`);
+        set.classList.remove("is-playing");
+        activeSet = undefined;
+      }
+
+      set.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse" || event.buttons) return;
+        hoverTimer = window.setTimeout(() => {
+          if (!scroller.classList.contains("is-dragging")) start(true);
+        }, 150);
+      });
+      set.addEventListener("pointerleave", () => {
+        window.clearTimeout(hoverTimer);
+        if (player && hoverPreview) stop();
+      });
+      button.addEventListener("click", () => {
+        window.clearTimeout(hoverTimer);
+        if (player) stop();
+        else start(false);
+      });
+      return set;
     });
 
     scroller.replaceChildren(...tiles);
@@ -222,7 +308,7 @@ function initDragScroll() {
     let startScroll = 0;
     let dragging = false;
     scroller.addEventListener("pointerdown", (event) => {
-      if (event.target.closest("iframe, a, button")) return;
+      if (event.target.closest("iframe, video, a, button")) return;
       dragging = true;
       startX = event.clientX;
       startScroll = scroller.scrollLeft;
