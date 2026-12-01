@@ -115,8 +115,82 @@
   .tile .desc { color: var(--ink); font-family: var(--display); line-height: 1.35; }
   .tile-chip, .badge { border-radius: 0 !important; font-family: var(--mono) !important; }
   .tile iframe { border-radius: 0 !important; filter: saturate(.85) contrast(1.08); }
-  .video-embed-tile { padding: .75rem; }
-  .video-embed-tile iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+  .scroller[data-video-group] { grid-auto-columns: clamp(280px, 28vw, 365px); }
+  .scroller[data-video-group="featured"] { grid-auto-columns: 100%; }
+  [data-video-group="featured"] .crt-screen { aspect-ratio: 16 / 9; max-height: 90svh; }
+  .crt-set {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: .65rem;
+    border: 2px solid #111;
+    border-radius: .75rem;
+    background: linear-gradient(155deg, #514b43, #27251f 55%, #191815);
+    box-shadow: inset 0 1px 0 #ffffff36, 0 4px 0 #111;
+    color: #fbf5e9;
+    scroll-snap-align: start;
+  }
+  .crt-set:nth-child(even) { background: linear-gradient(155deg, #4a4a4d, #28282a 55%, #181819); }
+  .crt-screen {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    min-height: calc(200px + .76rem);
+    border: .38rem solid #171714;
+    border-radius: .55rem;
+    background: #080a09;
+  }
+  .crt-static, .crt-screen iframe, .crt-screen video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .crt-static { overflow: hidden; border-radius: .24rem; background: #242a27; }
+  .crt-static img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .9;
+    filter: saturate(.78);
+  }
+  .crt-static::before, .crt-static::after { content: ""; position: absolute; inset: 0; }
+  .crt-static::before {
+    z-index: 1;
+    background: url("../img/crt-static.webp");
+    opacity: .14;
+  }
+  .crt-screen.has-signal .crt-static::before { animation: crt-signal .48s steps(1, end) infinite; }
+  .crt-static::after {
+    z-index: 2;
+    background: repeating-linear-gradient(0deg, #05080730 0 1px, transparent 1px 4px),
+      radial-gradient(ellipse at center, transparent 52%, #05080750);
+  }
+  @keyframes crt-signal {
+    25% { background-position: 37px -21px; }
+    50% { background-position: -51px 15px; }
+    75% { background-position: 17px 46px; }
+  }
+  .crt-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .75rem;
+    flex: 1;
+    padding: .6rem .25rem .15rem;
+  }
+  .crt-title { margin: 0; font: 800 .87rem/1.3 var(--display); overflow-wrap: anywhere; }
+  .crt-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 44px;
+    padding: .45rem .6rem;
+    border: 1px solid #ffffff52;
+    border-radius: .25rem;
+    background: #131411;
+    color: inherit;
+    font: 700 .75rem/1 var(--mono);
+    cursor: pointer;
+  }
+  .crt-toggle::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: #e0a85c; }
+  .crt-set.is-playing .crt-toggle::before { background: #ade6b3; box-shadow: 0 0 .4rem #ade6b3; }
+  .crt-toggle:focus-visible { outline: 2px solid #f5e9d1; outline-offset: 2px; }
   
   /* categories */
   .pill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 2px solid var(--ink); }
@@ -337,6 +411,7 @@
     .campaign-meta { flex-direction: column; }
     .campaign-art { min-height: 50svh; }
     .scroller { grid-auto-columns: 86vw; }
+    .scroller[data-video-group]:not([data-video-group="featured"]) { grid-auto-columns: clamp(260px, 84vw, 340px); }
     .pill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .pill { border-right: 1px solid var(--ink) !important; border-bottom: 1px solid var(--ink) !important; }
     .pill:nth-child(2n) { border-right: 0 !important; }
@@ -360,6 +435,7 @@
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     .ticker-track { animation: none; }
+    .crt-screen.has-signal .crt-static::before { animation: none; }
     .reveal-ready { opacity: 1; transform: none; }
     .pixel-wipe { display: none; }
   }
